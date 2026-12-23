@@ -84,4 +84,13 @@ test.describe("Invalid credentials", () => {
       .toBeVisible();
   });
 
+      test("Negative login test for locked_out_user", async ({ page }) => {
+    await page.goto("/");
+    await page.getByPlaceholder(txt_username).fill("locked_out_user");
+    await page.getByPlaceholder(txt_password).fill(validUser.password);
+    await page.getByRole(locator_button, { name: txt_login}).click();
+    await expect(page.getByRole(locator_alert), "Error should appear for wrong credentials")
+    .toHaveText("Epic sadface: Sorry, this user has been locked out.");
+  });
+
 });
