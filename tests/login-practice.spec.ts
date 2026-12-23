@@ -1,0 +1,10 @@
+import {test, expect} from '@playwright/test';   // import tools
+import { validUser, getLoginUrl } from './test-data'; // import test dataʼ
+
+test("test data is wired correctly", async () => {
+  const { email, password } = validUser;  // destructuring!
+  console.log("URL:", getLoginUrl("staging"));
+  console.log("Email:", email);
+  console.log("Password:", password);
+  // Does it print what you expect?
+});
