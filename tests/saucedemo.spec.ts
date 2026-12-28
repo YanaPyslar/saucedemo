@@ -32,7 +32,7 @@ test.describe("SauceDemo", () => {
     await page.getByRole(locator_button, { name: txt_login }).click();
   });
 
-  test.only("Useris logged in", async ({ page }) => {
+  test("Useris logged in", async ({ page }) => {
     await expect(page).toHaveURL(/inventory/);
   });
 
@@ -59,7 +59,7 @@ test.describe("SauceDemo", () => {
 });
 
 test.describe("Invalid credentials", () => {
-  test("shows error for invalid credentials", async ({ page }) => {
+  test("Shows error for invalid credentials", async ({ page }) => {
     await page.goto("/");
     await page.getByPlaceholder(txt_username).fill(invalidUser.email);
     await page.getByPlaceholder(txt_password).fill(invalidUser.password);
