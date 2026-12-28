@@ -75,7 +75,7 @@ test.describe("Invalid credentials", () => {
       .toBeVisible();
   });
 
-  test("Error appears when invalid only username is entered", async ({ page }) => {
+     test("Error appears when invalid only username is entered", async ({ page }) => {
     await page.goto("/");
     await page.getByPlaceholder(txt_username).fill(invalidUser.email);
     await page.getByRole(locator_button, { name: txt_login }).click();
