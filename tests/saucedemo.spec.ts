@@ -84,7 +84,7 @@ test.describe("Invalid credentials", () => {
       .toBeVisible();
   });
 
-      test("Negative login test for locked_out_user", async ({ page }) => {
+  test("Negative login test for locked_out_user", async ({ page }) => {
     await page.goto("/");
     await page.getByPlaceholder(txt_username).fill("locked_out_user");
     await page.getByPlaceholder(txt_password).fill(validUser.password);
