@@ -29,7 +29,7 @@ test.describe("SauceDemo", () => {
     await page.goto("/");
     await page.getByPlaceholder(txt_username).fill(validUser.email);
     await page.getByPlaceholder(txt_password).fill(validUser.password);
-    await page.getByRole(locator_button, { name: txt_login}).click();
+    await page.getByRole(locator_button, { name: txt_login }).click();
   });
 
   test("Useris logged in", async ({ page }) => {
@@ -59,18 +59,18 @@ test.describe("SauceDemo", () => {
 });
 
 test.describe("Invalid credentials", () => {
-  test("shows error for invalid credentials", async ({ page }) => {
+  test("Shows error for invalid credentials", async ({ page }) => {
     await page.goto("/");
-    await page.getByPlaceholder(txt_username ).fill(invalidUser.email);
+    await page.getByPlaceholder(txt_username).fill(invalidUser.email);
     await page.getByPlaceholder(txt_password).fill(invalidUser.password);
     await page.getByRole(locator_button, { name: txt_login }).click();
-    await expect(page.getByRole(locator_alert),"Error should appear for wrong credentials")
-    .toBeVisible();
+    await expect(page.getByRole(locator_alert), "Error should appear for wrong credentials")
+      .toBeVisible();
   });
 
   test("Error is not visible when nothing is entered in login fields", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole(locator_button, { name:txt_login }).click();
+    await page.getByRole(locator_button, { name: txt_login }).click();
     await expect(page.getByRole(locator_alert), "Error is visible when nothing is entered in login fields")
       .toBeVisible();
   });
@@ -82,6 +82,15 @@ test.describe("Invalid credentials", () => {
     await expect(
       page.getByRole(locator_alert), "Error appears when invalid only username is entered")
       .toBeVisible();
+  });
+
+  test("Negative login test for locked_out_user", async ({ page }) => {
+    await page.goto("/");
+    await page.getByPlaceholder(txt_username).fill("locked_out_user");
+    await page.getByPlaceholder(txt_password).fill(validUser.password);
+    await page.getByRole(locator_button, { name: txt_login }).click();
+    await expect(page.getByRole(locator_alert), "Error should appear for wrong credentials")
+      .toHaveText("Epic sadface: Sorry, this user has been locked out.");
   });
 
 });
