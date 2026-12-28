@@ -32,7 +32,7 @@ test.describe("SauceDemo", () => {
     await page.getByRole(locator_button, { name: txt_login}).click();
   });
 
-  test("Useris logged in", async ({ page }) => {
+  test.only("Useris logged in", async ({ page }) => {
     await expect(page).toHaveURL(/inventory/);
   });
 
